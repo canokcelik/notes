@@ -1,0 +1,1 @@
+yq e '.spec.template.spec.containers[0].volumeMounts += {"name": "truststore-volume", "mountPath": "/keystore", "readOnly": true} | .spec.template.spec.volumes += {"name": "truststore-volume", "secret": {"secretName": "truststore"}}' deployment.yaml
